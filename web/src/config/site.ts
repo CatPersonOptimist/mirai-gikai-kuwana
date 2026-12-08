@@ -27,7 +27,7 @@ export const SITE_CONFIG = {
    * トップページの説明文がまとめて消える（次の会期の入力を始めるときに false にする）。
    */
   preOpen: {
-    enabled: true,
+    enabled: false,
     label: "プレオープン",
     message:
       "現在プレオープン中です。掲載しているのは一部の議案のみで、内容の検証は行っていません。正確な情報は、桑名市議会の公式資料をご確認ください。",
