@@ -37,6 +37,7 @@
 - **外部リンク**: 「国会議案情報へ」を桑名市議会の定例会・臨時会ページへ変更。誤り報告は運営者メールアドレス宛てに変更
 - **OGP 画像（動的生成）**: `/api/og/report` のバッジ・配色を変更
 - **AIチャットのモデル**: `openai/gpt-5.4-mini-fast` → `anthropic/claude-haiku-4.5`（AI Gateway 経由、2026-10-02 に Sonnet 5 から変更）。Web 検索を OpenAI の検索ツールから Anthropic のサーバー側 Web 検索（`webSearch_20250305`、1応答最大3回、地域: 三重県桑名市）に変更。Sonnet 5 の単価表を $2 / $10（per 1M tokens）に修正
+- **議案の共通画像**: 管理画面で議案を新しく作るとき、サムネイル画像・シェア用OGP画像に共通画像「画像作成中」（`/img/bill-default-thumbnail.jpg`。web と admin の `public/img` に同じファイル）を最初から入れる。共通画像は「削除」してもストレージからは消さない（`admin/src/features/bills-edit/shared/utils/default-thumbnail.ts`、2026-12-09）
 
 ## 追加機能：議員別の賛否（2026-10-03）
 

@@ -1,4 +1,5 @@
 import { createBrowserClient } from "@mirai-gikai/supabase";
+import { isUploadedThumbnailUrl } from "../../shared/utils/default-thumbnail";
 
 export interface UploadResult {
   url?: string;
@@ -65,6 +66,11 @@ export async function uploadThumbnail(
  * サムネイル画像をSupabase Storageから削除
  */
 export async function deleteThumbnail(url: string): Promise<DeleteResult> {
+  // 共通画像などストレージの外の画像は、ストレージから消さずに選択だけ外す
+  if (!isUploadedThumbnailUrl(url)) {
+    return { success: true };
+  }
+
   const supabase = createBrowserClient();
 
   try {

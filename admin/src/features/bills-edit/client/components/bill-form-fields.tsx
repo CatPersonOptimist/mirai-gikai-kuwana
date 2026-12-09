@@ -193,7 +193,7 @@ export function BillFormFields({
               />
             </FormControl>
             <FormDescription>
-              議案のサムネイル画像を設定してください（任意）
+              議案のサムネイル画像を設定してください（任意）。新しく作るときは共通画像（画像作成中）が入っています。差し替えるときは「削除」してからアップロードしてください
             </FormDescription>
             <FormMessage />
           </FormItem>

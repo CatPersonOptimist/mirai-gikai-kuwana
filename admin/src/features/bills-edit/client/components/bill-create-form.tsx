@@ -10,6 +10,7 @@ import { Form } from "@/components/ui/form";
 import type { DietSession } from "@/features/diet-sessions/shared/types";
 import { createBill } from "../../server/actions/create-bill";
 import { type BillCreateInput, billCreateSchema } from "../../shared/types";
+import { DEFAULT_BILL_THUMBNAIL_URL } from "../../shared/utils/default-thumbnail";
 import { useBillForm } from "../hooks/use-bill-form";
 import { BillFormFields } from "./bill-form-fields";
 
@@ -34,8 +35,9 @@ export function BillCreateForm({ dietSessions }: BillCreateFormProps) {
       submitted_date: new Date().toLocaleDateString("sv-SE", {
         timeZone: "Asia/Tokyo",
       }),
-      thumbnail_url: null,
-      share_thumbnail_url: null,
+      // 最初は共通画像（「画像作成中」）を入れておき、議案ごとの画像ができたら差し替える
+      thumbnail_url: DEFAULT_BILL_THUMBNAIL_URL,
+      share_thumbnail_url: DEFAULT_BILL_THUMBNAIL_URL,
       shugiin_url: null,
       slug: null,
       is_featured: false,
